@@ -20,12 +20,12 @@ public:
 		year = 0;
 		price = 0.0;
 	}
-	Car(const char* m, const char* c, const char* col, int y, double p)
+	Car(const char* ml, const char* cy, const char* col, int y, double p)
 	{
-		model = new char[strlen(m) + 1];
-		strcpy_s(model, strlen(m) + 1, m);
-		country = new char[strlen(c) + 1];
-		strcpy_s(c, strlen(c) + 1, c);
+		model = new char[strlen(ml) + 1];
+		strcpy_s(model, strlen(ml) + 1, ml);
+		country = new char[strlen(cy) + 1];
+		strcpy_s(country, strlen(cy) + 1, cy);
 		colour = new char[strlen(col) + 1];
 		strcpy_s(colour, strlen(col) + 1, col);
 		year = y;
@@ -39,7 +39,7 @@ public:
 		delete[] colour;
 	}
 
-	void init()
+	void Init()
 	{
 		char buffer[100];
 
@@ -64,7 +64,7 @@ public:
 		cin >> price;
 	}
 
-	void print()
+	void Print()
 	{
 		cout << "Car info: " << endl;
 		cout << "Car model: " << model << endl;
@@ -74,42 +74,42 @@ public:
 		cout << "Price: " << price << endl;
 	}
 
-	char* get_model()
+	char* getModel()
 	{
 		return model;
 	}
 
-	void set_model(const char* m)
+	void setModel(const char* ml)
 	{
 		if (model != nullptr)
 		{
 			delete[] model;
 		}
-		model = new char[strlen(m) + 1];
-		strcpy_s(model, strlen(m) + 1, m);
+		model = new char[strlen(ml) + 1];
+		strcpy_s(model, strlen(ml) + 1, ml);
 	}
 
-	char* get_country()
+	char* getCountry()
 	{
 		return country;
 	}
 
-	void set_country(const char* c)
+	void setCountry(const char* cy)
 	{
 		if (country != nullptr)
 		{
 			delete[] country;
 		}
-		country = new char[strlen(cr) + 1];
-		strcpy_s(country, strlen(c) + 1, c);
+		country = new char[strlen(cy) + 1];
+		strcpy_s(country, strlen(cy) + 1, cy);
 	}
 
-	char* get_colour()
+	char* getColour()
 	{
 		return colour;
 	}
 
-	void set_colour(const char* col)
+	void setColour(const char* col)
 	{
 		if (colour != nullptr)
 		{
@@ -119,24 +119,24 @@ public:
 		strcpy_s(colour, strlen(col) + 1, col);
 	}
 
-	int get_year()
+	int getYear()
 	{
 		return year;
 	}
 
-	void set_year(int y)
+	void setYear(int y)
 	{
 		year = y;
 	}
 
-	double get_price()
+	double getPrice()
 	{
 		return price;
 	}
 
-	void set_price(double pr)
+	void setPrice(double p)
 	{
-		price = pr;
+		price = p;
 	}
 };
 
@@ -144,15 +144,15 @@ int main()
 {
 
 	Car car1;
-	car1.init();
-	car1.print();
+	car1.Init();
+	car1.Print();
 
 	Car car2("Audi", "Germany", "Black", 2024, 80000);
-	car2.print();
+	car2.Print();
 
-	car2.set_colour("Red");
-	car2.set_price(70000);
+	car2.setColour("Red");
+	car2.setPrice(70000);
 	cout << endl << "Car after updates:" << endl;
-	car2.print();
+	car2.Print();
 	return 0;
 }
