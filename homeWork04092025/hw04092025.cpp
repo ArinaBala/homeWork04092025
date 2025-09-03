@@ -20,16 +20,16 @@ public:
 		year = 0;
 		price = 0.0;
 	}
-	Car(const char* mod, const char* countr, const char* col, int y, double pr)
+	Car(const char* m, const char* c, const char* col, int y, double p)
 	{
-		model = new char[strlen(mod) + 1];
-		strcpy_s(model, strlen(mod) + 1, mod);
-		country = new char[strlen(countr) + 1];
-		strcpy_s(country, strlen(countr) + 1, countr);
+		model = new char[strlen(m) + 1];
+		strcpy_s(model, strlen(m) + 1, m);
+		country = new char[strlen(c) + 1];
+		strcpy_s(c, strlen(c) + 1, c);
 		colour = new char[strlen(col) + 1];
 		strcpy_s(colour, strlen(col) + 1, col);
 		year = y;
-		price = pr;
+		price = p;
 	}
 
 	~Car()
@@ -79,14 +79,14 @@ public:
 		return model;
 	}
 
-	void set_model(const char* mod)
+	void set_model(const char* m)
 	{
 		if (model != nullptr)
 		{
 			delete[] model;
 		}
-		model = new char[strlen(mod) + 1];
-		strcpy_s(model, strlen(mod) + 1, mod);
+		model = new char[strlen(m) + 1];
+		strcpy_s(model, strlen(m) + 1, m);
 	}
 
 	char* get_country()
@@ -94,14 +94,14 @@ public:
 		return country;
 	}
 
-	void set_country(const char* countr)
+	void set_country(const char* c)
 	{
 		if (country != nullptr)
 		{
 			delete[] country;
 		}
-		country = new char[strlen(countr) + 1];
-		strcpy_s(country, strlen(countr) + 1, countr);
+		country = new char[strlen(cr) + 1];
+		strcpy_s(country, strlen(c) + 1, c);
 	}
 
 	char* get_colour()
